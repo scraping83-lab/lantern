@@ -51,7 +51,7 @@ jobs:
               updateProjectV2ItemFieldValue(input: {projectId: $project, itemId: $item, fieldId: $field, value: {singleSelectOptionId: $option}}) { projectV2Item { id } }
             }' -f project="${{ steps.project.outputs.id }}" -f item="${{ steps.item.outputs.item }}" -f field="${{ steps.project.outputs.status_field }}" -f option="$STATUS"
           echo "Status set ($IS_PR)"
-       - name: Set priority from the urgent label
+      - name: Set priority from the urgent label
         if: contains(github.event.issue.labels.*.name, 'urgent')
         env:
           GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
