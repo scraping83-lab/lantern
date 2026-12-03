@@ -21,7 +21,7 @@ jobs:
           gh api graphql -f query='
             query($owner: String!) {
               user(login: $owner) {
-                projectV2(number: 2) {
+                projectV2(number: 9) {
                   id
                   field(name: "Status") { ... on ProjectV2SingleSelectField { id options { id name } } }
                 }
