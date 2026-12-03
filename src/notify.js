@@ -12,5 +12,5 @@ export function formatMessage(hold, branch = "Central") {
 }
 
 export function dueHolds(holds, { withinDays = 2, today = new Date() } = {}) {
-  return holds.filter((hold) => !hold.notified && daysLeft(hold, today) <= withinDays);
+  return holds.filter((hold) => !hold.notified && daysLeft(hold, today) >= 0 && daysLeft(hold, today) <= withinDailys);
 }
